@@ -1,246 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Teddy World - Teddy Bear Shop</title>
-<link rel="stylesheet" href="style.css">
-
+<title>Happy Birthday Cartoon</title>
 <style>
-
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--wine:#4b071d;--maroon:#710d2d;--rose:#b94d6d;--gold:#e8c58a;--cream:#fff3e8}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#21030e;color:var(--cream);overflow-x:hidden}
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,#8b173d,#21030e 72%);transition:opacity .8s,visibility .8s}
+#cover.hide{opacity:0;visibility:hidden}
+.envelope-wrap{text-align:center;padding:25px}
+.envelope{width:min(310px,80vw);height:205px;margin:25px auto;position:relative;background:#dcae79;border-radius:8px;box-shadow:0 20px 55px #0008;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#f0c995;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s;z-index:2}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#8b173d,#4b071d);clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
+.envelope.open:before{transform:rotateX(180deg)}
+.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);font-size:34px}
+.cover-title{font-family:'Great Vibes',cursive;font-size:clamp(42px,9vw,70px);color:var(--gold)}
+.small{letter-spacing:3px;font-size:11px;color:#f6d9c4}
+.open-btn,.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#a52d53,#5a0925);color:white;padding:13px 25px;border-radius:30px;cursor:pointer;letter-spacing:1px;margin-top:12px}
+nav{position:sticky;top:0;z-index:10;background:#25030edb;backdrop-filter:blur(12px);display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:16px}
+nav a{color:#f8dfd1;text-decoration:none;font-size:12px;letter-spacing:1px}
+nav a:hover{color:var(--gold)}
+section{padding:85px 7%;scroll-margin-top:60px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;background:linear-gradient(#26030b99,#26030bdd),url('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero h1{font:clamp(58px,12vw,110px) 'Great Vibes',cursive;color:var(--gold);text-shadow:0 5px 25px #000}
+.hero p{max-width:650px;margin:18px auto;color:#ffe8dc;line-height:1.9}
+.kicker{letter-spacing:4px;color:var(--gold);font-size:11px;text-transform:uppercase}
+h2{font:clamp(38px,7vw,62px) 'Great Vibes',cursive;color:var(--gold);text-align:center;margin-bottom:22px}
+.lead{max-width:760px;margin:0 auto;text-align:center;line-height:2;color:#f4d9d1}
+.panel{max-width:900px;margin:25px auto;padding:35px;border:1px solid #b8796b66;border-radius:22px;background:linear-gradient(145deg,#6d102caa,#320817dd);box-shadow:0 20px 55px #0004}
+.letter{line-height:2.1;color:#f8e2d8;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1050px;margin:35px auto}
+.gallery img{width:100%;height:280px;object-fit:cover;border-radius:17px;border:1px solid #d9a47a66;box-shadow:0 12px 25px #0005;transition:.35s}
+.gallery img:hover{transform:translateY(-7px) scale(1.02)}
+.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1000px;margin:35px auto}
+.wish{padding:25px;border-radius:18px;background:#6b1230aa;border:1px solid #d7a47c55;text-align:center;line-height:1.8}
+.wish b{display:block;color:var(--gold);font-size:25px;margin-bottom:10px}
+.count-wrap{max-width:850px;margin:35px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.timebox{background:linear-gradient(145deg,#8d1b40,#390719);padding:22px 8px;border:1px solid #e8c58a88;border-radius:16px;text-align:center}
+.timebox strong{display:block;font-size:clamp(25px,6vw,45px);color:var(--gold)}
+.timebox span{font-size:10px;letter-spacing:2px}
+.gift{font-size:75px;cursor:pointer;display:block;margin:20px auto;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+footer{text-align:center;padding:45px 20px;background:#160109;color:#d9b8ae;font-size:12px;line-height:2}
+.heart{color:#ef8ca7}
+@media(max-width:560px){nav{gap:12px}nav a{font-size:10px}.count-wrap{grid-template-columns:repeat(2,1fr)}section{padding:65px 6%}.panel{padding:23px}}
 </style>
 </head>
-
 <body>
-
-<!-- NAVBAR -->
-<header>
-    <div class="logo">🧸 Teddy World</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#products">Collection</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
-
-<!-- HOME -->
-<div class="hero" id="home">
-
-    <div class="hero-content">
-
-        <h1>Welcome to <span>Teddy World!</span></h1>
-
-        <p>
-        Find your perfect cuddle partner!
-        Explore our adorable collection of soft,
-        cute and lovely teddy bears.
-        </p>
-
-        <a href="#products" class="btn">Shop Now 🧸</a>
-
-    </div>
-
+<div id="cover">
+ <div class="envelope-wrap">
+  <div class="small">A LITTLE SURPRISE FOR YOU</div>
+  <div class="cover-title">For Cartoon</div>
+  <div class="envelope" id="envelope" onclick="openSite()"><div class="seal">♥️</div></div>
+  <button class="open-btn" onclick="openSite()">CLICK TO OPEN</button>
+  <p class="small" style="margin-top:18px">MADE WITH LOVE</p>
+ </div>
 </div>
-
-<!-- ABOUT -->
-<section id="about">
-
-    <div class="about">
-
-        <img
-        src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=900"
-        alt="Cute teddy bear">
-
-        <div class="about-text">
-
-            <h2>About Our Teddy Shop</h2>
-
-            <p>
-            Welcome to Teddy World, your happy place
-            for adorable teddy bears and soft toys.
-            </p>
-
-            <p>
-            We offer beautiful teddy bears in different
-            sizes, colours and styles. Every teddy is
-            perfect for gifting, decorating and cuddling.
-            </p>
-
-            <a href="#products" class="btn">Explore More</a>
-
-        </div>
-
-    </div>
-
+<nav>
+ <a href="#home">HOME</a><a href="#letter">A LETTER</a><a href="#gallery">PHOTOS</a>
+ <a href="#wishes">WISHES</a><a href="#countdown">COUNTDOWN</a><a href="#surprise">SURPRISE</a>
+</nav>
+<section class="hero" id="home">
+ <div><div class="kicker">A special day for someone special</div>
+ <h1>Happy Birthday<br>Cartoon!</h1>
+ <p>Today is all about you. May your day be filled with smiles, warmth, beautiful moments and everything that makes your heart happy.</p>
+ <a class="btn" href="#letter" style="display:inline-block;text-decoration:none">READ YOUR LETTER ↓</a></div>
 </section>
-
-<!-- COLLECTION -->
-<section class="products" id="products">
-
-    <div class="heading">
-        <h2>Our Teddy Collection 🧸</h2>
-        <p>Choose your favourite teddy bear!</p>
-    </div>
-
-    <div class="product-container">
-
-        <div class="product-card">
-
-            <img
-            src="classic teddy.jpg"
-            alt="Classic teddy bear">
-
-            <h3>Classic Teddy</h3>
-            <p>Soft Brown Teddy Bear</p>
-            <div class="price">₹499</div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img
-            src="baby teddy.jpg"
-            alt="Baby teddy">
-
-            <h3>Baby Teddy</h3>
-            <p>Extra Soft Teddy</p>
-            <div class="price">₹699</div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img
-            src="cute teddy.jpg"
-            alt="Cute teddy">
-
-            <h3>Cute Teddy</h3>
-            <p>Lovely Gift Teddy</p>
-            <div class="price">₹899</div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img
-            src="premium teddy.jpg"
-            alt="Premium teddy">
-
-            <h3>Premium Teddy</h3>
-            <p>Special Gift Collection</p>
-            <div class="price">₹1,299</div>
-
-        </div>
-
-    </div>
-
+<section id="letter">
+ <div class="kicker" style="text-align:center">A few words from the heart</div><h2>A Little Letter</h2>
+ <div class="panel letter">
+  Dear Cartoon,<br><br>
+  Happy Birthday! I hope this new year of your life brings you endless happiness, peace, success and countless reasons to smile. May every dream you quietly carry in your heart find its way toward becoming real.<br><br>
+  No matter how busy life gets, I hope you always make time for the little things that make you happy. Keep smiling, keep growing, and never forget how much potential you have. You deserve kindness, good people, beautiful opportunities and days that feel as special as today.<br><br>
+  May the coming year surprise you in the loveliest ways. Have the sweetest birthday and an amazing year ahead.<br><br>
+  With warm wishes,<br><span style="color:var(--gold)">Someone wishing you the best ♥️</span>
+ </div>
 </section>
-
-<!-- WHY CHOOSE US -->
-<section class="why">
-
-    <div class="heading">
-        <h2>Why Choose Us?</h2>
-        <p>Making every moment more special</p>
-    </div>
-
-    <div class="why-container">
-
-        <div class="why-card">
-            <div class="icon">🧸</div>
-            <h3>Soft Quality</h3>
-            <p>Soft and cuddly teddy bears.</p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">🎁</div>
-            <h3>Perfect Gifts</h3>
-            <p>Beautiful gifts for your loved ones.</p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">💗</div>
-            <h3>Lovely Designs</h3>
-            <p>Unique and adorable teddy designs.</p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">🚚</div>
-            <h3>Fast Delivery</h3>
-            <p>Convenient delivery to your doorstep.</p>
-        </div>
-
-    </div>
-
+<section id="gallery">
+ <div class="kicker" style="text-align:center">A little photo corner</div><h2>Just Photos</h2>
+ <p class="lead"> </p>
+ <div class="gallery">
+  <img src="photo1.jpg" alt="Photo 1"><img src="photo2.jpg" alt="Photo 2">
+  <img src="photo3.jpg" alt="Photo 3"><img src="photo4.jpg" alt="Photo 4">
+  <img src="photo5.jpg" alt="Photo 5"><img src="photo6.jpg" alt="Photo 6">
+  <img src="photo7.jpg" alt="Photo 7"><img src="photo8.jpg" alt="Photo 8">
+ </div>
 </section>
-
-<!-- CONTACT FORM -->
-<section class="contact" id="contact">
-
-    <div class="heading">
-        <h2>Contact Us 💌</h2>
-        <p>We are happy to help you!</p>
-        <p>📍 Address: Jaipur, Rajasthan, India</p>
-
-        <p>📧 Email: teddyworld@gmail.com</p>
-
-        <p>📞 Phone: +91 82******47</p>
-
-        <p class="message">
-            Have questions about our cute teddy bears?
-            Send us a message. We would love to hear from you!
-        </p>
-    </div>
-
-        <!-- FORM -->
-        <form class="contact-form" action="#" method="post">
-
-            <input
-            type="text"
-            placeholder="Enter Your Name"
-            required>
-
-            <input
-            type="email"
-            placeholder="Enter Your Email"
-            required>
-
-            <input
-            type="tel"
-            placeholder="Enter Your Phone Number">
-
-            <textarea
-            rows="5"
-            placeholder="Write Your Message..."
-            required></textarea>
-
-            <button type="submit">
-            Send Message 💗
-            </button>
-
-        </form>
-
-    </div>
-
+<section id="wishes">
+ <div class="kicker" style="text-align:center">Only good things ahead</div><h2>Birthday Wishes</h2>
+ <div class="wishes">
+  <div class="wish"><b>✦ Happiness</b>May your days be full of laughter and your heart always feel light.</div>
+  <div class="wish"><b>✦ Success</b>May every effort bring you closer to the dreams you believe in.</div>
+  <div class="wish"><b>✦ Love</b>May you always be surrounded by genuine care and kindness.</div>
+  <div class="wish"><b>✦ New Beginnings</b>May this year open doors to beautiful opportunities.</div>
+ </div>
 </section>
-
-<!-- FOOTER -->
+<section id="countdown">
+ <div class="kicker" style="text-align:center">The special day is getting closer</div><h2>Countdown to 20 December</h2>
+ <p class="lead">A little timer for your special day ✨</p>
+ <div class="count-wrap">
+  <div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
+  <div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
+  <div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div>
+  <div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+ </div>
+ <p class="lead" id="countMessage"></p>
+</section>
+<section id="surprise" style="text-align:center">
+ <div class="kicker">One last little thing</div><h2>A Tiny Surprise</h2>
+ <p class="lead">There is a little birthday wish waiting for you. Tap the gift!</p>
+ <div class="gift" onclick="showGift()">🎁</div>
+ <p class="lead" id="giftMessage"></p>
+</section>
 <footer>
-
-    <p>🧸 © 2026 Teddy World | All Rights Reserved 💗</p>
-
+ <div style="font:38px 'Great Vibes',cursive;color:var(--gold)">Happy Birthday Cartoon</div>
+ Made with <span class="heart">♥️</span> and warm wishes<br>May your year be beautiful.
 </footer>
-
+<script>
+function openSite(){
+ document.getElementById('envelope').classList.add('open');
+ setTimeout(()=>document.getElementById('cover').classList.add('hide'),350);
+}
+function updateCountdown(){
+ const now=new Date();
+ let target=new Date(now.getFullYear(),11,20,0,0,0);
+ if(now>=target) target=new Date(now.getFullYear()+1,11,20,0,0,0);
+ const diff=target-now;
+ const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+ document.getElementById('countMessage').textContent='Counting down to 20 December '+target.getFullYear()+' ♥️';
+}
+setInterval(updateCountdown,1000);updateCountdown();
+function showGift(){document.getElementById('giftMessage').textContent='May you always find a reason to smile. Happy Birthday, Cartoon! ♥️';}
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
